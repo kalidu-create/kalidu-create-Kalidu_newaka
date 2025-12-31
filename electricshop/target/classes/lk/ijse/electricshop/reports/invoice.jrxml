@@ -1,0 +1,99 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="invoice" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5cd11b39-1cc3-4ae0-bbbf-c5500f618c4b">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MYSQL-ELECTRICSHOP"/>
+	<parameter name="ORDER_ID" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT oi.id,oi.order_id,oi.product_id,oi.product_quantity,oi.product_price,i.product_name  as item_name
+FROM Order_Product oi join Product i on oi.product_id = i.product_id WHERE oi.order_id = $P{ORDER_ID}]]></query>
+	<field name="id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Order_Product"/>
+	</field>
+	<field name="order_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="order_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="order_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Order_Product"/>
+	</field>
+	<field name="product_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="product_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="product_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Order_Product"/>
+	</field>
+	<field name="product_quantity" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="product_quantity"/>
+		<property name="com.jaspersoft.studio.field.label" value="product_quantity"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Order_Product"/>
+	</field>
+	<field name="product_price" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="product_price"/>
+		<property name="com.jaspersoft.studio.field.label" value="product_price"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Order_Product"/>
+	</field>
+	<field name="item_name" class="java.lang.String"/>
+	<variable name="OrderTotal" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{product_price}.doubleValue()*$F{product_quantity}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="90" splitType="Stretch">
+		<element kind="staticText" uuid="51d3c0ed-da4d-4013-9caf-e1ddb58901df" x="160" y="30" width="180" height="50" forecolor="#498BC4" fontSize="29.0" italic="true" bold="true" hTextAlign="Center">
+			<text><![CDATA[Invoice]]></text>
+		</element>
+	</title>
+	<pageHeader height="65" splitType="Stretch"/>
+	<columnHeader height="82" splitType="Stretch">
+		<element kind="staticText" uuid="5d8bb73d-4b58-497a-948d-5f9ac2585af7" x="10" y="26" width="80" height="30" fontSize="16.0">
+			<text><![CDATA[#id]]></text>
+		</element>
+		<element kind="staticText" uuid="160aac21-2354-4105-b73d-b9a279706910" x="90" y="26" width="80" height="30" fontSize="16.0">
+			<text><![CDATA[ItemId]]></text>
+		</element>
+		<element kind="staticText" uuid="0c1ceafc-d439-4e0b-b82f-5ab46bc14cd8" x="170" y="26" width="80" height="30" fontSize="16.0">
+			<text><![CDATA[Qty]]></text>
+		</element>
+		<element kind="staticText" uuid="5dbcaa26-9c7d-4272-9ee7-29f1c2c07fac" x="320" y="26" width="80" height="30" fontSize="16.0">
+			<text><![CDATA[Unit Price]]></text>
+		</element>
+		<element kind="line" uuid="d4a20f03-7a6a-4cd7-b9eb-32d4f2fc4fe3" x="-4" y="60" width="565" height="1"/>
+		<element kind="staticText" uuid="019ba58c-6237-4f5a-b461-1909732a3af8" x="450" y="26" width="100" height="30" fontSize="12.0">
+			<text><![CDATA[Total Unite Price]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="38" splitType="Stretch">
+			<element kind="textField" uuid="50240b83-8339-4a3f-92b5-8ad5f74d295b" x="0" y="-2" width="90" height="30">
+				<expression><![CDATA[$F{id}]]></expression>
+			</element>
+			<element kind="textField" uuid="551dc02c-586b-4988-a051-b9d6ef369211" x="90" y="-2" width="80" height="30">
+				<expression><![CDATA[$F{item_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="c8c81b49-c573-46e7-8385-227add1bfca1" x="170" y="-2" width="80" height="30">
+				<expression><![CDATA[$F{product_quantity}]]></expression>
+			</element>
+			<element kind="textField" uuid="9ec78daf-2bde-4f31-bb1f-e3a213eb6677" x="320" y="0" width="80" height="30">
+				<expression><![CDATA[$F{product_price}]]></expression>
+			</element>
+			<element kind="textField" uuid="4b8933d4-ef4c-4c93-ad0d-361a1ebd9cf1" x="450" y="-2" width="100" height="30">
+				<expression><![CDATA[$F{product_quantity}*$F{product_price}.doubleValue()]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="25" splitType="Stretch"/>
+	<pageFooter height="35" splitType="Stretch">
+		<element kind="staticText" uuid="db8bbd8d-6b33-4342-9e07-ea95f054d003" x="200" y="5" width="120" height="30" forecolor="#125A99" fontSize="19.0" italic="true" bold="true" hTextAlign="Center">
+			<text><![CDATA[Thank you.]]></text>
+		</element>
+	</pageFooter>
+	<summary height="42" splitType="Stretch">
+		<element kind="staticText" uuid="522ad124-52a5-40f3-b1b9-878bddf14632" x="370" y="10" width="70" height="30" fontSize="14.0">
+			<text><![CDATA[Total Bill:]]></text>
+		</element>
+		<element kind="staticText" uuid="ee866468-0088-42c6-82ab-efe0ddc2bdd0" x="440" y="6" width="40" height="30" fontSize="14.0">
+			<text><![CDATA[LKR]]></text>
+		</element>
+		<element kind="textField" uuid="6128205d-f7fe-4dcd-9f61-2e027bf52b7a" x="480" y="10" width="81" height="30">
+			<expression><![CDATA[$V{OrderTotal}]]></expression>
+		</element>
+		<element kind="line" uuid="f91a9f04-7633-4ac8-8a68-d78332dcb4eb" x="420" y="0" width="150" height="1"/>
+	</summary>
+</jasperReport>
